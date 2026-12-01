@@ -1,0 +1,998 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Date | MADI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #100d0e;
+    --panel: #191315;
+    --panel2: #211719;
+    --gold: #d9b88b;
+    --light: #f5e8df;
+    --muted: #a99591;
+    --border: #ffffff13;
+    --wine: #7e3044;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 15% 20%, #73304420, transparent 35%),
+      radial-gradient(ellipse at 85% 85%, #9d754315, transparent 35%);
+    z-index: -1;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.header-right {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+/* MAIN */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 75px 25px 90px;
+}
+
+.eyebrow {
+    text-align: center;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.hero-title em {
+    font-family: 'Great Vibes', cursive;
+    color: var(--gold);
+    font-size: 1.15em;
+}
+
+.hero-desc {
+    text-align: center;
+    color: var(--muted);
+    margin: 20px auto 55px;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 450px;
+}
+
+/* PROGRESS */
+
+.progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #786a69;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.progress-item.active {
+    color: var(--gold);
+}
+
+.progress-number {
+    width: 25px;
+    height: 25px;
+    border: 1px solid #66504d;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+}
+
+.progress-item.active .progress-number {
+    background: var(--gold);
+    color: #17100e;
+    border-color: var(--gold);
+}
+
+.progress-line {
+    width: 35px;
+    height: 1px;
+    background: #443435;
+}
+
+/* SECTION */
+
+.section {
+    background: linear-gradient(145deg, #211719, #171214);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 20px;
+    box-shadow: 0 20px 60px #0002;
+}
+
+.section-head {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 28px;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+/* VENUES */
+
+.venues {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.venue {
+    background: #ffffff05;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px 15px;
+    text-align: left;
+    color: var(--light);
+    transition: .3s;
+    position: relative;
+}
+
+.venue:hover {
+    border-color: #d9b88b88;
+    background: #d9b88b0a;
+    transform: translateY(-3px);
+}
+
+.venue.selected {
+    border: 1px solid var(--gold);
+    background: #d9b88b13;
+}
+
+.venue.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    color: var(--gold);
+}
+
+.venue-icon {
+    font-size: 27px;
+    margin-bottom: 17px;
+}
+
+.venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+}
+
+.venue-desc {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+/* DATE */
+
+.date-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.field input {
+    width: 100%;
+    padding: 16px;
+    background: #0f0b0d;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--light);
+    outline: none;
+    color-scheme: dark;
+}
+
+.field input:focus {
+    border-color: var(--gold);
+}
+
+/* TIME */
+
+.times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.time {
+    padding: 13px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff05;
+    color: #dfc9c2;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.time:hover {
+    border-color: var(--gold);
+}
+
+.time.selected {
+    background: var(--gold);
+    color: #1a1110;
+    border-color: var(--gold);
+    font-weight: 600;
+}
+
+/* PERSONAL NOTE */
+
+.note {
+    background: #d9b88b09;
+    border-left: 2px solid var(--gold);
+    padding: 22px;
+    color: #d2bcb2;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 16px 27px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--light);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn:hover {
+    border-color: var(--gold);
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #19110f;
+    border-color: var(--gold);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #f0d0a7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #d9b88b25;
+}
+
+.btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* FINAL INVITATION */
+
+.invitation {
+    display: none;
+    text-align: center;
+    padding: 50px 25px;
+}
+
+.invitation.show {
+    display: block;
+    animation: reveal .9s ease;
+}
+
+.invitation h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.invitation h2 em {
+    color: var(--gold);
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.4em;
+}
+
+.invitation-text {
+    max-width: 480px;
+    margin: 25px auto;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.summary {
+    max-width: 430px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #d9b88b45;
+    border-radius: 12px;
+    background: #d9b88b08;
+    text-align: left;
+}
+
+.summary div {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.summary div:last-child {
+    border: none;
+}
+
+.summary strong {
+    color: var(--gold);
+    float: right;
+    font-weight: 500;
+}
+
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.yes-button {
+    background: var(--gold);
+    color: #19110f;
+    border: 0;
+    padding: 18px 35px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.yes-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #d9b88b55;
+}
+
+.no-button {
+    border: 1px solid #76515a;
+    color: #d7a9b3;
+    padding: 18px 30px;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.no-button:hover {
+    border-color: #bd7186;
+}
+
+.response {
+    min-height: 30px;
+    margin-top: 22px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+/* SUCCESS */
+
+#success {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background:
+      radial-gradient(ellipse at center, #502332, #10090d 75%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+#success.show {
+    display: flex;
+    animation: reveal 1s ease;
+}
+
+.success-icon {
+    font-size: 65px;
+    color: var(--gold);
+    animation: pulse 1.5s infinite;
+}
+
+#success h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 12vw, 105px);
+    color: #e8c9a1;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+#success p {
+    max-width: 500px;
+    color: #e2c9c5;
+    font-family: 'Playfair Display', serif;
+    line-height: 2;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #725d5a;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 25px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.13); }
+}
+
+@media(max-width: 650px) {
+    header { padding: 0 20px; }
+    .header-right { font-size: 8px; letter-spacing: 1px; }
+    .container { padding: 45px 15px; }
+    .venues { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 24px 18px; }
+    .date-row { grid-template-columns: 1fr; }
+    .progress { gap: 5px; }
+    .progress-item { font-size: 8px; gap: 4px; }
+    .progress-line { width: 12px; }
+    .actions { flex-wrap: wrap; }
+    .actions button { flex: 1; }
+}
+
+@media(max-width: 360px) {
+    .venues { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">M<span>.</span> PRIVATE INVITATION</div>
+    <div class="header-right">A SPECIAL DAY · 001</div>
+</header>
+
+<main class="container">
+
+    <div class="eyebrow">AN INVITATION MADE JUST FOR YOU</div>
+
+    <h1 class="hero-title">
+        Dear <em>Madi,</em>
+    </h1>
+
+    <p class="hero-desc">
+        Ba'zi uchrashuvlar shunchaki uchrashuv emas.
+        Ular unutilmas xotiralarning boshlanishidir.
+        Men sen bilan shunday bir kun o'tkazishni istayman.
+    </p>
+
+    <div class="progress" id="progress">
+        <div class="progress-item active">
+            <span class="progress-number">01</span>
+            <span>PLACE</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-item">
+            <span class="progress-number">02</span>
+            <span>TIME</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-item">
+            <span class="progress-number">03</span>
+            <span>INVITATION</span>
+        </div>
+    </div>
+
+    <!-- STEP 1 -->
+
+    <section class="section" id="step1">
+
+        <div class="section-head">
+            <div class="section-label">01 / THE DESTINATION</div>
+            <h2>Qayerga boramiz?</h2>
+            <p class="section-desc">
+                Men bir nechta joyni o'ylab qo'ydim.
+                Qaysi biri senga yoqadi?
+            </p>
+        </div>
+
+        <div class="venues">
+
+            <button class="venue" data-place="Restoran">
+                <div class="venue-icon">🍷</div>
+                <div class="venue-name">Restoran</div>
+                <div class="venue-desc">Chiroyli muhit va yoqimli suhbat</div>
+            </button>
+
+            <button class="venue" data-place="Park">
+                <div class="venue-icon">🌿</div>
+                <div class="venue-name">Park</div>
+                <div class="venue-desc">Tabiat, sayr va sokinlik</div>
+            </button>
+
+            <button class="venue" data-place="Kafe">
+                <div class="venue-icon">☕</div>
+                <div class="venue-name">Kafe</div>
+                <div class="venue-desc">Qahva va samimiy suhbat</div>
+            </button>
+
+            <button class="venue" data-place="Kino">
+                <div class="venue-icon">🎬</div>
+                <div class="venue-name">Kino</div>
+                <div class="venue-desc">Birgalikda film tomosha qilish</div>
+            </button>
+
+            <button class="venue" data-place="Kechki sayr">
+                <div class="venue-icon">🌙</div>
+                <div class="venue-name">Kechki sayr</div>
+                <div class="venue-desc">Shahar chiroqlari ostida</div>
+            </button>
+
+            <button class="venue" data-place="Boshqa joy">
+                <div class="venue-icon">✨</div>
+                <div class="venue-name">Surprise</div>
+                <div class="venue-desc">Qolganini o'zim rejalashtiraman</div>
+            </button>
+
+        </div>
+
+        <div class="actions">
+            <span class="section-desc">O'zing yoqtirganini tanla.</span>
+            <button class="btn btn-primary" id="next1" disabled>
+                DAVOM ETISH →
+            </button>
+        </div>
+
+    </section>
+
+    <!-- STEP 2 -->
+
+    <section class="section hidden" id="step2">
+
+        <div class="section-head">
+            <div class="section-label">02 / THE MOMENT</div>
+            <h2>Qachon uchrashamiz?</h2>
+            <p class="section-desc">
+                O'zingga qulay kun va vaqtni tanla.
+            </p>
+        </div>
+
+        <div class="date-row">
+
+            <div class="field">
+                <label>Uchrashuv sanasi</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="field">
+                <label>Yoki vaqt</label>
+                <input type="text" value="Sen uchun qulay vaqt" disabled>
+            </div>
+
+        </div>
+
+        <div style="margin-top:32px">
+            <div class="field">
+                <label>Soat nechida?</label>
+            </div>
+
+            <div class="times">
+                <button class="time" data-time="12:00">12:00</button>
+                <button class="time" data-time="13:00">13:00</button>
+                <button class="time" data-time="14:00">14:00</button>
+                <button class="time" data-time="15:00">15:00</button>
+                <button class="time" data-time="16:00">16:00</button>
+                <button class="time" data-time="17:00">17:00</button>
+                <button class="time" data-time="18:00">18:00</button>
+                <button class="time" data-time="19:00">19:00</button>
+                <button class="time" data-time="20:00">20:00</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" id="back1">← ORQAGA</button>
+            <button class="btn btn-primary" id="next2" disabled>
+                DAVOM ETISH →
+            </button>
+        </div>
+
+    </section>
+
+    <!-- STEP 3 -->
+
+    <section class="section hidden" id="step3">
+
+        <div class="section-head">
+            <div class="section-label">03 / YOUR INVITATION</div>
+            <h2>Hammasi tayyor, Madi.</h2>
+            <p class="section-desc">
+                Mana, bizning kichik uchrashuv rejamiz.
+            </p>
+        </div>
+
+        <div class="note">
+            "Men uchun eng muhimi qayerga borishimiz emas,
+            balki shu vaqtni sen bilan birga o'tkazish."
+        </div>
+
+        <div style="margin-top:30px">
+            <div class="summary">
+                <div>DESTINATION <strong id="sumPlace"></strong></div>
+                <div>DATE <strong id="sumDate"></strong></div>
+                <div>TIME <strong id="sumTime"></strong></div>
+                <div>GUEST <strong>MADI ❤️</strong></div>
+            </div>
+        </div>
+
+        <div class="invitation-text">
+            Xo'sh, Madi... men bilan shu uchrashuvga borasanmi?
+        </div>
+
+        <div class="choice-buttons">
+
+            <button class="yes-button" id="yes">
+                HA, ALBATTA! ♥
+            </button>
+
+            <button class="no-button" id="no">
+                YO'Q
+            </button>
+
+        </div>
+
+        <div class="response" id="response"></div>
+
+        <div class="actions">
+            <button class="btn" id="back2">← REJANI O'ZGARTIRISH</button>
+        </div>
+
+    </section>
+
+    <div style="text-align:center; margin-top:35px">
+        <span style="color:#a68b85; font-size:10px; letter-spacing:3px">
+            NO RUSH. YOUR CHOICE MATTERS.
+        </span>
+    </div>
+
+</main>
+
+<footer>
+    DESIGNED WITH LOVE · EXCLUSIVELY FOR MADI
+</footer>
+
+<!-- SUCCESS SCREEN -->
+
+<div id="success">
+    <div class="success-icon">♥</div>
+    <h2>It's a Date!</h2>
+    <p>
+        Madi, bu taklifimga imkon berganing uchun rahmat.
+        <br><br>
+        Endi esa eng chiroyli qismni kutamiz —
+        seni ko'rishimni.
+        <br><br>
+        See you soon. ❤️
+    </p>
+    <p style="margin-top:35px;color:#d9b88b;font-size:12px;letter-spacing:3px">
+        A NEW MEMORY BEGINS
+    </p>
+</div>
+
+<script>
+
+// DATA
+
+let selectedPlace = "";
+let selectedTime = "";
+let noCount = 0;
+
+const $ = id => document.getElementById(id);
+
+const sections = ["step1", "step2", "step3"];
+
+// STEP NAVIGATION
+
+function showStep(number) {
+
+    sections.forEach((id, index) => {
+        $(id).classList.toggle("hidden", index !== number - 1);
+    });
+
+    document.querySelectorAll(".progress-item").forEach((item, index) => {
+        item.classList.toggle("active", index <= number - 1);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// VENUE SELECTION
+
+document.querySelectorAll(".venue").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".venue").forEach(v => {
+            v.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedPlace = button.dataset.place;
+
+        $("next1").disabled = false;
+    });
+
+});
+
+// DATE
+
+const dateInput = $("date");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+// TIME
+
+document.querySelectorAll(".time").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".time").forEach(t => {
+            t.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedTime = button.dataset.time;
+
+        $("next2").disabled = false;
+    });
+
+});
+
+// STEP 1 NEXT
+
+$("next1").addEventListener("click", () => {
+
+    if (!selectedPlace) return;
+
+    showStep(2);
+
+});
+
+// STEP 2 NEXT
+
+$("next2").addEventListener("click", () => {
+
+    if (!dateInput.value || !selectedTime) return;
+
+    const chosen = new Date(dateInput.value + "T00:00:00");
+    const current = new Date();
+    current.setHours(0, 0, 0, 0);
+
+    if (chosen < current) {
+        alert("Iltimos, bugungi yoki kelajakdagi sanani tanla.");
+        return;
+    }
+
+    $("sumPlace").textContent = selectedPlace;
+
+    $("sumDate").textContent = new Intl.DateTimeFormat(
+        "uz-UZ",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    ).format(chosen);
+
+    $("sumTime").textContent = selectedTime;
+
+    showStep(3);
+
+});
+
+// BACK BUTTONS
+
+$("back1").addEventListener("click", () => showStep(1));
+$("back2").addEventListener("click", () => showStep(2));
+
+// YES
+
+$("yes").addEventListener("click", () => {
+
+    $("success").classList.add("show");
+
+    // Celebration
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+
+        heart.textContent = Math.random() > 0.5 ? "♥" : "✦";
+
+        heart.style.cssText = `
+            position:fixed;
+            left:${Math.random() * 100}%;
+            top:100%;
+            z-index:20;
+            color:#d9b88b;
+            font-size:${12 + Math.random() * 20}px;
+            pointer-events:none;
+            animation:fly 4s linear forwards;
+        `;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4100);
+    }
+
+});
+
+// NO - playful but respectful
+
+const noMessages = [
+    "Balki yana bir bor o'ylab ko'rarsan? 😊",
+    "Mayli, shoshilmaymiz. ❤️",
+    "Tushundim. Qaroringni hurmat qilaman."
+];
+
+$("no").addEventListener("click", () => {
+
+    noCount++;
+
+    $("response").textContent =
+        noMessages[Math.min(noCount - 1, 2)];
+
+    if (noCount >= 3) {
+        $("no").remove();
+
+        $("response").textContent =
+            "Javobingni tushundim, Madi. Har qanday qaroringni hurmat qilaman. ❤️";
+    }
+
+});
+
+// PARTICLES
+
+const style = document.createElement("style");
+
+style.textContent = `
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+`;
+
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
+```
